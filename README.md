@@ -1,6 +1,10 @@
 # MedVerify | Citation review for oncology Q&A
 
+
 English research prototype for the IIT Bombay AI/ML theme project. Independent extension inspired by Team Arjun’s [Doctor Knowledge & Productivity Assistant](https://github.com/viren711/healthathon). Their RAG, retrieval, clinical content and app are prior work. This package implements post-generation evidence review. It does not modify their server.
+
+## Design and evaluation
+[Read the design decisions, 77-record citation audit and four-way experiment](DESIGN.md). Open **RAG integration** to replay an Answer object locally and **Design decisions** to inspect the results.
 
 ## Run
 1. Extract the ZIP. For an immediate offline replay, open MedVerify_Demo.html in a browser. It shows saved predictions only.

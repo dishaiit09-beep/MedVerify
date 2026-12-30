@@ -1,0 +1,117 @@
+{
+  "archive": {
+    "status_counts": {
+      "answered": 65,
+      "not_available": 12
+    },
+    "parsed_units": 477,
+    "units_without_marker": 56,
+    "unit_reference_links": 447,
+    "unresolved_links": 0,
+    "answers_with_sparse_ids": 46
+  },
+  "variants": {
+    "raw": {
+      "correct": 49,
+      "n": 60,
+      "macro_f1": 0.816,
+      "matrix": [
+        [
+          18,
+          1,
+          1
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          7,
+          13
+        ]
+      ],
+      "false_support": 2
+    },
+    "number_only": {
+      "correct": 49,
+      "n": 60,
+      "macro_f1": 0.816,
+      "matrix": [
+        [
+          18,
+          1,
+          1
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          7,
+          13
+        ]
+      ],
+      "false_support": 2
+    },
+    "threshold_only": {
+      "correct": 50,
+      "n": 60,
+      "macro_f1": 0.833,
+      "matrix": [
+        [
+          18,
+          1,
+          1
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          6,
+          14
+        ]
+      ],
+      "false_support": 2
+    },
+    "current": {
+      "correct": 50,
+      "n": 60,
+      "macro_f1": 0.833,
+      "matrix": [
+        [
+          18,
+          1,
+          1
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          6,
+          14
+        ]
+      ],
+      "false_support": 2
+    }
+  },
+  "changes": [
+    {
+      "row": 33,
+      "score": 0.444,
+      "reason": "Low model score",
+      "gold": "Insufficient evidence",
+      "before": "Contradicted",
+      "after": "Insufficient evidence"
+    }
+  ]
+}

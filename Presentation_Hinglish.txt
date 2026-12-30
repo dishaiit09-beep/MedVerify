@@ -22,3 +22,12 @@ What did you personally do? Describe only what you ran, changed, labelled and an
 
 YOUR OWN CHECK BEFORE SUBMISSION
 Write three new fictional passages without looking at model outputs. For each, write one supported, one opposite and one unstated claim. Save your expected labels first. Test all nine, record mismatches in personal_review.csv and explain one. Keep these results separate from the 60 synthetic examples. This gives you an independent experiment to present.
+
+DEMO Q&A • Design choices
+“Suppose answer mein [2] aur [7] hi bache. Agar maine list ka second item liya toh [2] ki jagah [7] milta. Isliye lookup original source number se hota hai. Archive ke 65 answered records mein 46 aise the jahan IDs 1 se continuously nahi the.”
+
+“77 real outputs par citation mapping check hui. Semantic accuracy ke liye alag 60 synthetic pairs use hue, because archived file mein actual passages nahi the.”
+
+“Rules ko alag run karne par pata chala ki gain confidence threshold se aaya. Numeric check ne score improve nahi kiya. Example mein median 54 diya tha. Mean 54 ho bhi sakta hai, so insufficient evidence is a better label than contradiction.”
+
+Show the JSON replay and change [7] to [3] in the answer. Explain that this is a local integration test. The upstream server was untouched.

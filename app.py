@@ -9,7 +9,7 @@ st.write('Does the cited text support the claim? Compare English sentences with 
 st.warning('Use fictional or de-identified text only. Predictions require human review. No clinical decisions.')
 demo='The oncology trial enrolled 120 people [1].\nThe trial lasted 12 months [2].\nThe trial was conducted in Delhi [1].'
 src='[1] The oncology trial enrolled 120 people.\n[2] The trial lasted 6 months.'
-a,b=st.tabs(['Review claims','Benchmark & errors'])
+a,b,d,e=st.tabs(['Review claims','Benchmark & errors','Design decisions','RAG integration'])
 with a:
     left,right=st.columns(2)
     with left: answer=st.text_area('Generated answer',demo,height=165,help='One claim per line. Cite with [1] or [1, 2].')
@@ -54,3 +54,37 @@ with b:
     st.subheader('Inspect errors')
     st.dataframe([{k:r[k] for k in ['source','claim','gold','hybrid']} for r in data if r['gold']!=r['hybrid']],hide_index=True)
     st.download_button('Download all predictions',(ROOT/'predictions.csv').read_bytes(),'predictions.csv')
+with d:
+    report=json.loads((ROOT/'audit.json').read_text())
+    st.subheader('Why keep the original citation numbers?')
+    st.write('In 46 of 65 answered records, the source numbers did not form a list starting at 1 without gaps. If the only sources are [2] and [3], renumbering them would send [2] to the wrong passage.')
+    st.caption('Team Arjun archive • 77 records • 12 unavailable responses skipped • 447 links resolved • 56 of 477 parsed units had no marker. This checks references only. Passages were absent.')
+    st.subheader('Which rule changed the result?')
+    st.table([{'NLI variant':k.replace('_',' '),'Correct / 60':v['correct'],'Macro F1':v['macro_f1'],'False support':v['false_support']} for k,v in report['variants'].items()])
+    st.write('In the synthetic set, the only corrected label came from the confidence threshold. The source gave a median age of 54. The claim used the mean. Both could be 54, but the mean was never supplied.')
+    st.caption('Saved audit for the original dataset. Two false supports remain in every variant. The numeric check had no measured gain here.')
+with e:
+    from types import SimpleNamespace
+    from verify import review_answer
+    st.subheader('Replay a final Answer object')
+    st.write('Paste a fictional JSON export with the original source IDs and passages. This runs the adapter locally. No server connection is made.')
+    sample={'status':'answered','text':'The trial enrolled 120 people [2]. The trial lasted 12 months [7].','sources':[{'number':2,'text':'The trial enrolled 120 people.'},{'number':7,'text':'The trial lasted 6 months.'}]}
+    payload=st.text_area('Answer JSON',json.dumps(sample,indent=2),height=250)
+    if st.button('Run adapter'):
+        try:
+            item=json.loads(payload)
+            if not isinstance(item,dict) or not isinstance(item.get('status'),str):
+                raise ValueError('Supply a status string.')
+            if item['status']!='answered':
+                st.info('Skipped. The original status and response are preserved.')
+            else:
+                passages=item.get('sources')
+                if not isinstance(item.get('text'),str) or not isinstance(passages,list) or not all(isinstance(p,dict) and type(p.get('number')) is int and isinstance(p.get('text'),str) for p in passages):
+                    raise ValueError('Supply text and a list of numbered source passages.')
+                if len({p['number'] for p in passages})!=len(passages):
+                    raise ValueError('Duplicate source IDs are ambiguous.')
+                obj=SimpleNamespace(status='answered',text=item['text'],sources=[SimpleNamespace(number=p['number'],text=p['text']) for p in passages])
+                for row in review_answer(obj):
+                    st.write(row['label'],row['refs'],row['claim'])
+                    st.caption(row['reason'])
+        except ValueError as ex:st.error(str(ex))
