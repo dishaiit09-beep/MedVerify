@@ -1,0 +1,61 @@
+source,claim,gold,marker,overlap,nli,hybrid,reason,ms
+The oncology trial enrolled 120 people.,There were 120 participants in the oncology trial.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,39.4
+The oncology trial enrolled 120 people.,The oncology trial enrolled 180 people.,Contradicted,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 180,33.6
+The oncology trial enrolled 120 people.,The oncology trial was conducted in Delhi.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,36.8
+Follow-up lasted six months.,Participants were followed for half a year.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,32.9
+Follow-up lasted six months.,Follow-up lasted two years.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,45.9
+Follow-up lasted six months.,Follow-up was conducted by telephone.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,65.1
+The study excluded children.,Children were ineligible for the study.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,32.2
+The study excluded children.,The study included children.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,32.9
+The study excluded children.,The study excluded smokers.,Insufficient evidence,Supported,Supported,Contradicted,Contradicted,NLI prediction,34.7
+Only adults were enrolled in the registry.,All registry participants were adults.,Supported,Supported,Supported,Supported,Supported,NLI prediction,39.0
+Only adults were enrolled in the registry.,Some registry participants were children.,Contradicted,Supported,Insufficient evidence,Contradicted,Contradicted,NLI prediction,45.1
+Only adults were enrolled in the registry.,All registry participants were women.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,48.9
+The study did not collect survival data.,Survival data were not gathered.,Supported,Supported,Supported,Supported,Supported,NLI prediction,36.0
+The study did not collect survival data.,The study collected survival data.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,33.5
+The study did not collect survival data.,The study collected weight measurements.,Insufficient evidence,Supported,Insufficient evidence,Contradicted,Contradicted,NLI prediction,38.1
+The audit covered 14 hospitals.,Fourteen hospitals were audited.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,37.7
+The audit covered 14 hospitals.,The audit covered 4 hospitals.,Contradicted,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 4,44.4
+The audit covered 14 hospitals.,All audited hospitals were private.,Insufficient evidence,Supported,Insufficient evidence,Contradicted,Contradicted,NLI prediction,26.3
+The report lists 32 scans in May and 18 in June.,The report lists 18 scans in June.,Supported,Supported,Supported,Supported,Supported,NLI prediction,34.5
+The report lists 32 scans in May and 18 in June.,The report lists 32 scans in June.,Contradicted,Supported,Supported,Supported,Supported,NLI prediction,35.5
+The report lists 32 scans in May and 18 in June.,The report lists 12 scans in July.,Insufficient evidence,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 12,30.3
+All interviews were conducted in Hindi.,Each interview was in Hindi.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,26.0
+All interviews were conducted in Hindi.,No interviews were conducted in Hindi.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,34.7
+All interviews were conducted in Hindi.,All interviewers were nurses.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,25.9
+The clinic was closed on Friday.,The clinic was not open on Friday.,Supported,Supported,Supported,Supported,Supported,NLI prediction,30.9
+The clinic was closed on Friday.,The clinic was open on Friday.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,28.6
+The clinic was closed on Friday.,The clinic was closed on Saturday.,Insufficient evidence,Supported,Supported,Contradicted,Contradicted,NLI prediction,28.0
+The survey measured fatigue but did not measure pain.,The survey assessed fatigue.,Supported,Supported,Supported,Supported,Supported,NLI prediction,55.7
+The survey measured fatigue but did not measure pain.,The survey measured pain.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,34.5
+The survey measured fatigue but did not measure pain.,The survey measured anxiety.,Insufficient evidence,Supported,Supported,Contradicted,Contradicted,NLI prediction,26.4
+The median age in the cohort was 54 years.,The cohort had a median age of 54 years.,Supported,Supported,Supported,Supported,Supported,NLI prediction,20.4
+The median age in the cohort was 54 years.,The median age in the cohort was 45 years.,Contradicted,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 45,23.9
+The median age in the cohort was 54 years.,The mean age in the cohort was 54 years.,Insufficient evidence,Supported,Supported,Contradicted,Insufficient evidence,Low model score,25.2
+The dataset contained only ultrasound images.,Every image in the dataset was an ultrasound image.,Supported,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,53.8
+The dataset contained only ultrasound images.,The dataset included MRI images.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,18.6
+The dataset contained only ultrasound images.,The images were collected in Mumbai.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,18.8
+The trial was randomised and open label.,The trial used random assignment.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,32.2
+The trial was randomised and open label.,The trial was not randomised.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,33.5
+The trial was randomised and open label.,The trial was funded by a charity.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,36.9
+The pathology audit began in 2021.,The pathology audit started in 2021.,Supported,Supported,Supported,Supported,Supported,NLI prediction,41.6
+The pathology audit began in 2021.,The pathology audit began in 2020.,Contradicted,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 2020,36.4
+The pathology audit began in 2021.,The pathology audit ended in 2023.,Insufficient evidence,Supported,Supported,Insufficient evidence,Insufficient evidence,Unmatched number or percentage: 2023,17.6
+Group A had 20 members and group B had 30 members.,Group B had more members than group A.,Supported,Supported,Supported,Supported,Supported,NLI prediction,37.5
+Group A had 20 members and group B had 30 members.,Group A had more members than group B.,Contradicted,Supported,Supported,Supported,Supported,NLI prediction,41.6
+Group A had 20 members and group B had 30 members.,Group A had older members than group B.,Insufficient evidence,Supported,Supported,Insufficient evidence,Insufficient evidence,NLI prediction,28.2
+Only 8% of the questionnaires were incomplete.,Eight percent of the questionnaires were incomplete.,Supported,Supported,Supported,Supported,Supported,NLI prediction,26.7
+Only 8% of the questionnaires were incomplete.,80% of the questionnaires were incomplete.,Contradicted,Supported,Supported,Contradicted,Contradicted,Unmatched number or percentage: 80%,42.7
+Only 8% of the questionnaires were incomplete.,The questionnaires were anonymous.,Insufficient evidence,Supported,Supported,Insufficient evidence,Insufficient evidence,NLI prediction,21.3
+The biopsy preceded the scan.,The scan came after the biopsy.,Supported,Supported,Supported,Contradicted,Contradicted,NLI prediction,35.3
+The biopsy preceded the scan.,The scan came before the biopsy.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,35.4
+The biopsy preceded the scan.,The biopsy took place on Monday.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,31.5
+No participants withdrew during the first week.,Everyone remained in the study through week one.,Supported,Supported,Insufficient evidence,Supported,Supported,NLI prediction,30.1
+No participants withdrew during the first week.,Some participants withdrew during the first week.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,27.8
+No participants withdrew during the first week.,Two participants withdrew in week three.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,25.5
+The pilot lasted 12 weeks.,The pilot ran for 12 weeks.,Supported,Supported,Supported,Supported,Supported,NLI prediction,22.5
+The pilot lasted 12 weeks.,The pilot lasted 12 months.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,17.2
+The pilot lasted 12 weeks.,The pilot was based in Jaipur.,Insufficient evidence,Supported,Insufficient evidence,Insufficient evidence,Insufficient evidence,NLI prediction,28.0
+"The review included 24 papers, 6 of which were published in 2022.",Six papers in the review were published in 2022.,Supported,Supported,Supported,Supported,Supported,NLI prediction,30.4
+"The review included 24 papers, 6 of which were published in 2022.",All 24 papers in the review were published in 2022.,Contradicted,Supported,Supported,Contradicted,Contradicted,NLI prediction,32.9
+"The review included 24 papers, 6 of which were published in 2022.",The review included papers in Spanish.,Insufficient evidence,Supported,Supported,Insufficient evidence,Insufficient evidence,NLI prediction,41.1

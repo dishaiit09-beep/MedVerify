@@ -1,0 +1,24 @@
+MEDVERIFY • 90-second demo
+
+1. Problem (15 sec)
+“Ek citation valid ho sakta hai, par sentence phir bhi galat ho sakta hai. Team Arjun ke existing project mein citation marker check hota hai. Is extension ka question hai, kya cited passage actually claim ko support karta hai?”
+
+2. Show the live local app (25 sec)
+“Yahan do fictional passages hain. 120 people source mein hai, so supported. Source mein 6 months hai but answer says 12, so contradiction. Delhi ka mention hi nahi hai, so insufficient evidence. Missing information aur opposite information alag hain.”
+Change 12 to 6, press Check evidence. Remove [2], rerun. If offline, open the replay and show cases 1 and 7 instead. Clearly call it a saved run.
+
+3. Method (20 sec)
+“Pehle sentence aur citation extract hote hain. Passage premise hai aur sentence hypothesis. Pretrained DeBERTa model teen labels predict karta hai. Uske baad numerical mismatch, missing citations aur low scores check hote hain. Model locally ONNX Runtime par chalta hai.”
+
+4. Results and failure (30 sec)
+“60 synthetic pairs par raw model ne 49 aur rules ke saath 50 correct kiye. Macro F1 0.833 tha. Case 7 mein dono numbers passage mein hain but month galat hai. Model ne phir bhi support bola. Next improvement would be matching the month with its count. Human review zaroori hai.”
+
+VIVA
+Why not cosine similarity? Two opposite claims can share almost every word. NLI asks whether one statement follows from another.
+Why use macro F1? Har label ka F1 equally count hota hai. F1 combines precision and recall.
+Did we train DeBERTa? No. We use pretrained inference. The experiment compares checks on the same examples.
+What did the original team build? Retrieval, answer generation, the portal and the original citation gate. Show this as a separate review module.
+What did you personally do? Describe only what you ran, changed, labelled and analysed. Credit AI-assisted implementation as applicable.
+
+YOUR OWN CHECK BEFORE SUBMISSION
+Write three new fictional passages without looking at model outputs. For each, write one supported, one opposite and one unstated claim. Save your expected labels first. Test all nine, record mismatches in personal_review.csv and explain one. Keep these results separate from the 60 synthetic examples. This gives you an independent experiment to present.
